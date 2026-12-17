@@ -12,6 +12,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
@@ -20,8 +23,8 @@ jobs:
           ZIP=$(ls My-player-v*-src.zip | sort -V | tail -n 1)
           echo "VER=$(echo "$ZIP" | grep -oE 'v[0-9]+(\.[0-9]+)*')" >> "$GITHUB_ENV"
           unzip -q "$ZIP" -d src
-      - run: gradle -p src assembleDebug
-      - run: cp src/app/build/outputs/apk/debug/app-debug.apk "My-player-$VER-arm64.apk"
+      - run: gradle -p src assembleRelease
+      - run: cp src/app/build/outputs/apk/release/app-release.apk "My-player-$VER-arm64.apk"
       - uses: actions/upload-artifact@v6
         with:
           name: My-player-${{ env.VER }}-arm64
